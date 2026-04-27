@@ -1,0 +1,356 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\renewcommand{\arraystretch}{1.18}
+\emergencystretch=2em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=black,
+  pdftitle={Badania operacyjne -- treść zadań},
+  pdfauthor={}
+}
+
+\newcommand{\zadanie}[2]{%
+  \clearpage
+  \section{Zadanie #1\if\relax\detokenize{#2}\relax\else. #2\fi}
+}
+
+\begin{document}
+
+\pagenumbering{gobble}
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Huge\bfseries Badania operacyjne\par}
+  \vspace{0.6cm}
+  {\Large Treść zadań przepisana z materiałów źródłowych\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Instrukcja 1--2}
+
+\zadanie{1}{Różna produkcja}
+
+Przedsiębiorstwo produkuje dwa wyroby $W_1$, $W_2$. Do ich produkcji zużywa się m.in. dwa limitowane surowce $S_1$, $S_2$. Zużycie tych surowców na jednostkę każdego z wyrobów, dopuszczalne limity zużycia surowców oraz zyski jednostkowe ze sprzedaży wyrobów podano w tabeli 1. Ile należy wyprodukować wyrobu $W_1$, a ile wyrobu $W_2$, aby nie przekroczyć limitów zużycia surowców, a zysk ze sprzedaży był jak największy?
+
+\begin{table}[H]
+  \centering
+  \caption{Zużycie surowców i zysk jednostkowy}
+  \begin{tabular}{|l|c|c|c|}
+    \hline
+    \multirow{2}{*}{Wyroby} & \multicolumn{2}{|c|}{Zużycie na jednostkę wyrobu surowca} & \multirow{2}{*}{Zysk} \\ \cline{2-3}
+    & $S_1$ & $S_2$ & \\ \hline
+    $W_1$ & 124 & 8 & 50 \\ \hline
+    $W_2$ & 4 & 8 & 10 \\ \hline
+    Limit zużycia surowca & 480 & 640 & \multicolumn{1}{c}{} \\ \cline{1-3}
+  \end{tabular}
+\end{table}
+
+\zadanie{5}{Produkcja samochodów}
+
+Fabryka samochodów produkuje samochody osobowe i ciężarowe. Składa się ona z czterech wydziałów, których miesięczne zdolności produkcyjne dla każdego rodzaju samochodu podano w tabeli 5. Zysk osiągnięty z produkcji jednego samochodu osobowego wynosi 16\,000 jednostek pieniężnych, a z produkcji jednego samochodu ciężarowego wynosi 11\,000 jednostek pieniężnych. Zbadać, jak wielką miesięczną produkcję samochodów osobowych i ciężarowych należy zaplanować, aby zysk był największy.
+
+\begin{table}[H]
+  \centering
+  \caption{Miesięczne zdolności produkcyjne wydziałów}
+  \begin{tabular}{|l|c|c|}
+    \hline
+    \multirow{2}{*}{Wydział} & \multicolumn{2}{|c|}{Samochody} \\ \cline{2-3}
+    & osobowe & ciężarowe \\ \hline
+    Budowy nadwozi & 10 & 20 \\ \hline
+    Budowy silników & 12 & 14 \\ \hline
+    Montażu samochodów osobowych & 11 & 0 \\ \hline
+    Montażu samochodów ciężarowych & 0 & 12 \\ \hline
+  \end{tabular}
+\end{table}
+
+\textbf{Uwaga:} Wydział budowy nadwozi może wyprodukować 100 samochodów osobowych lub 200 ciężarowych, a nie 100 osobowych i 200 ciężarowych. Możliwa jest produkcja proporcjonalna, np. 50 osobowych i 100 ciężarowych. Analogicznie pozostałe wydziały.
+
+\zadanie{6}{Sekretarki}
+
+W pewnym przedsiębiorstwie 4 sekretarki należy przydzielić do prowadzenia 4 różnych prac biurowych. Z ostatnich zapisów znany jest czas, w minutach, zajmujący tym sekretarkom wykonywanie poszczególnych prac. Zakładając specjalizację sekretarek, tzn. że każda z nich wykonywać będzie tylko jedną pracę, określić optymalny przydział z punktu widzenia minimalizacji łącznego czasu wykonywania prac.
+
+\begin{table}[H]
+  \centering
+  \caption{Czas wykonania zadań przez sekretarki}
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    \multirow{2}{*}{Sekretarki} & \multicolumn{4}{|c|}{Czas wykonania zadań} \\ \cline{2-5}
+    & 1 & 2 & 3 & 4 \\ \hline
+    1 & 420 & 480 & 240 & 360 \\ \hline
+    2 & 480 & 420 & 300 & 360 \\ \hline
+    3 & 420 & 540 & 300 & 420 \\ \hline
+    4 & 360 & 480 & 360 & 480 \\ \hline
+  \end{tabular}
+\end{table}
+
+\zadanie{9}{Szkolenia}
+
+Firma Proctor organizująca szkolenia dostała zamówienie na przeprowadzenie dwudziestu pięciu szkoleń zgodnie z harmonogramem przedstawionym na rysunku.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/harmonogram_szkolen.png}
+  \caption{Harmonogram szkoleń}
+\end{figure}
+
+Każde szkolenie do poprowadzenia wymaga odpowiednich kwalifikacji i za każde przeprowadzone szkolenie dostaniemy odpowiednią zapłatę.
+
+\begin{longtable}{|c|c|c|c|c|c|}
+  \caption{Kwalifikacje i zysk dla szkoleń}\\
+  \hline
+  Szkolenie & Kwalifikacje & Zysk & Szkolenie & Kwalifikacje & Zysk \\ \hline
+  \endfirsthead
+  \hline
+  Szkolenie & Kwalifikacje & Zysk & Szkolenie & Kwalifikacje & Zysk \\ \hline
+  \endhead
+  $k_1$ & $e_1$ & 200 & $k_{14}$ & $e_1$ & 150 \\ \hline
+  $k_2$ & $e_1$ & 300 & $k_{15}$ & $e_2$ & 100 \\ \hline
+  $k_3$ & $e_2$ & 300 & $k_{16}$ & $e_3$ & 200 \\ \hline
+  $k_4$ & $e_3$ & 150 & $k_{17}$ & $e_2$ & 100 \\ \hline
+  $k_5$ & $e_5$ & 400 & $k_{18}$ & $e_1$ & 200 \\ \hline
+  $k_6$ & $e_4$ & 350 & $k_{19}$ & $e_1$ & 100 \\ \hline
+  $k_7$ & $e_1$ & 200 & $k_{20}$ & $e_2$ & 200 \\ \hline
+  $k_8$ & $e_2$ & 300 & $k_{21}$ & $e_2$ & 400 \\ \hline
+  $k_9$ & $e_3$ & 200 & $k_{22}$ & $e_3$ & 100 \\ \hline
+  $k_{10}$ & $e_4$ & 100 & $k_{23}$ & $e_3$ & 200 \\ \hline
+  $k_{11}$ & $e_2$ & 200 & $k_{24}$ & $e_4$ & 100 \\ \hline
+  $k_{12}$ & $e_1$ & 200 & $k_{25}$ & $e_1$ & 200 \\ \hline
+  $k_{13}$ & $e_2$ & 300 & \multicolumn{3}{c}{} \\ \cline{1-3}
+\end{longtable}
+
+Firma Proctor zatrudnia dziesięciu pracowników o następujących kwalifikacjach i kosztach pracy za godzinę.
+
+\begin{table}[H]
+  \centering
+  \caption{Kwalifikacje pracowników i koszt pracy}
+  \begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+    \multirow{2}{*}{Pracownik} & \multicolumn{5}{|c|}{Kwalifikacja} & \multirow{2}{*}{Koszt za godzinę pracy} \\ \cline{2-6}
+    & $e_1$ & $e_2$ & $e_3$ & $e_4$ & $e_5$ & \\ \hline
+    $p_1$ & 1 & 1 & 0 & 0 & 0 & 5 \\ \hline
+    $p_2$ & 1 & 0 & 1 & 1 & 1 & 6 \\ \hline
+    $p_3$ & 1 & 1 & 0 & 0 & 0 & 7 \\ \hline
+    $p_4$ & 0 & 1 & 1 & 1 & 0 & 5 \\ \hline
+    $p_5$ & 1 & 1 & 0 & 0 & 1 & 5 \\ \hline
+    $p_6$ & 1 & 1 & 0 & 0 & 0 & 5 \\ \hline
+    $p_7$ & 0 & 0 & 1 & 1 & 1 & 7 \\ \hline
+    $p_8$ & 1 & 0 & 1 & 1 & 0 & 5 \\ \hline
+    $p_9$ & 1 & 0 & 0 & 0 & 1 & 3 \\ \hline
+    $p_{10}$ & 1 & 1 & 1 & 1 & 0 & 2 \\ \hline
+  \end{tabular}
+\end{table}
+
+W tabeli: 1 oznacza posiadanie kwalifikacji, a 0 oznacza jej brak. Żaden pracownik nie może pracować więcej niż 15 godzin. Jak zorganizować pracę, aby koszty przeprowadzenia szkoleń były jak najmniejsze?
+
+\chapter{Instrukcja 3--4}
+
+\zadanie{1}{}
+
+Znaleźć maksimum funkcji
+\[
+  F(X) = 2x_1 + 4x_2
+\]
+przy ograniczeniach
+\[
+  \begin{aligned}
+    -x_1 + x_2 &\le 1, \\
+    x_1 &\le 3, \\
+    x_1 &\ge 0, \\
+    x_2 &\ge 0.
+  \end{aligned}
+\]
+Zadanie rozwiązać dwoma metodami.
+
+\zadanie{2}{}
+
+Znaleźć minimum funkcji
+\[
+  F(X) = 2x_1 - 3x_2 + 6x_3
+\]
+przy ograniczeniach
+\[
+  \begin{aligned}
+    3x_1 - 4x_2 - 6x_3 &\le 2, \\
+    2x_1 + x_2 + 2x_3 &\ge 11, \\
+    x_1 + 3x_2 - 2x_3 &\le 5, \\
+    x_1 &\ge 0, \\
+    x_2 &\ge 0, \\
+    x_3 &\ge 0.
+  \end{aligned}
+\]
+
+\zadanie{3}{}
+
+Znaleźć minimum funkcji
+\[
+  F(X) = -x_1 - x_2 - x_3
+\]
+przy ograniczeniach
+\[
+  \begin{aligned}
+    2x_1 + x_2 + 2x_3 &\le 2, \\
+    4x_1 + 2x_2 - x_3 &\le 2, \\
+    x_1 &\ge 0, \\
+    x_2 &\ge 0, \\
+    x_3 &\ge 0.
+  \end{aligned}
+\]
+
+\zadanie{5}{}
+
+Znaleźć minimum funkcji
+\[
+  Z = 2x_1 - x_2 + 4x_3
+\]
+przy ograniczeniach
+\[
+  \begin{aligned}
+    2x_1 - 3x_2 + 4x_3 &\ge 2, \\
+    -4x_1 - x_2 + x_3 &\ge -4, \\
+    x_1 &\ge 0, \\
+    x_2 &\ge 0, \\
+    x_3 &\ge 0.
+  \end{aligned}
+\]
+
+\zadanie{6}{}
+
+Sformułować zadanie dualne do zadania 5 i podać jego rozwiązanie.
+
+\chapter{Instrukcja 5}
+
+\zadanie{1}{}
+
+Dwie bazy PKS (I, II) wysyłają autobusy na cztery dworce $D_1$, $D_2$, $D_3$, $D_4$, na terenie miasta. Przejazdy między bazami a dworcami traktowane są jako przejazdy puste. Zaproponować rozdział autobusów między dworce tak, aby zminimalizować puste przebiegi. W tabeli podano odległości między bazami a dworcami, liczbę autobusów, którymi dysponują bazy $a(i)$, oraz zapotrzebowanie dworców na autobusy $b(i)$.
+
+\begin{table}[H]
+  \centering
+  \caption{Odległości, podaż baz i zapotrzebowanie dworców}
+  \begin{tabular}{|l|c|c|c|c|c|}
+    \hline
+    \multirow{2}{*}{Bazy} & \multicolumn{4}{|c|}{Dworce} & \multirow{2}{*}{$a(i)$} \\ \cline{2-5}
+    & $D_1$ & $D_2$ & $D_3$ & $D_4$ & \\ \hline
+    I & 15 & 12 & 10 & 17 & 110 \\ \hline
+    II & 5 & 18 & 24 & 7 & 140 \\ \hline
+    $b(i)$ & 40 & 65 & 45 & 60 & \multicolumn{1}{c}{} \\ \cline{1-5}
+  \end{tabular}
+\end{table}
+
+\zadanie{2}{}
+
+Trzy cementownie $C_1$, $C_2$, $C_3$ położone w różnych miejscowościach zaopatrują w cement 4 składy materiałów budowlanych $S_1$, $S_2$, $S_3$, $S_4$. Zdolności produkcyjne każdej cementowni wynoszą 900, natomiast zapotrzebowania składów wynoszą odpowiednio 500, 600, 700, 800. Jednostkowe koszty produkcji cementowni wynoszą odpowiednio 105, 100, 110 zł za tonę. Koszty transportu z cementowni do składów podano w tabeli. Zakładając, że cementownie produkują dokładnie tylko tyle, ile potrzebują składy, opracować plan produkcji cementu tak, aby łączny koszt wytwarzania i dostawy był jak najmniejszy.
+
+\begin{table}[H]
+  \centering
+  \caption{Koszty transportu z cementowni do składów}
+  \begin{tabular}{|l|c|c|c|c|}
+    \hline
+    \multirow{2}{*}{Dostawcy} & \multicolumn{4}{|c|}{Odbiorcy} \\ \cline{2-5}
+    & $S_1$ & $S_2$ & $S_3$ & $S_4$ \\ \hline
+    $C_1$ & 8 & 8 & 6 & 5 \\ \hline
+    $C_2$ & 8 & 4 & 2 & 3 \\ \hline
+    $C_3$ & 4 & 7 & 6 & 4 \\ \hline
+  \end{tabular}
+\end{table}
+
+\zadanie{3}{}
+
+Znaleźć minimum funkcji, korzystając z metody płaszczyzn odcinających:
+\[
+  Z = 3x_1 + 2x_2 - 6x_3
+\]
+przy ograniczeniach
+\[
+  \begin{aligned}
+    4x_1 + 2x_2 - 4x_3 &\ge 2, \\
+    16x_1 + 8x_2 - 9x_3 &\le 8, \\
+    x_1 &\ge 0, \\
+    x_2 &\ge 0, \\
+    x_3 &\ge 0, \\
+    x_1, x_2, x_3 &\in \mathbb{Z}.
+  \end{aligned}
+\]
+
+\zadanie{4}{}
+
+Znaleźć minimum funkcji, korzystając z metody podziału i oszacowań:
+\[
+  Z = 2x_1 - x_2 + 4x_3
+\]
+przy ograniczeniach
+\[
+  \begin{aligned}
+    2x_1 - 3x_2 + 4x_3 &\ge 2, \\
+    4x_1 + x_2 - x_3 &\le 4, \\
+    x_1 &\ge 0, \\
+    x_2 &\ge 0, \\
+    x_3 &\ge 0, \\
+    x_1, x_2, x_3 &\in \mathbb{Z}.
+  \end{aligned}
+\]
+
+\chapter{Instrukcja 6}
+
+\zadanie{1}{}
+
+Złodziej pragnący obrabować bogaty dom ma ze sobą plecak o ograniczonej pojemności, wyrażonej w pewnych jednostkach, np. w kilogramach lub w litrach. W plecaku możemy wynieść znalezione w domu przedmioty. Każdy przedmiot wypełnia pewną część pojemności plecaka i ma znaną nam wartość u pasera. Naszym celem jest wyniesienie przedmiotów o jak największej sumarycznej wartości, nie przekraczając dostępnej pojemności plecaka 15 kg.
+
+\begin{table}[H]
+  \centering
+  \caption{Dane przedmiotów do problemu plecakowego}
+  \begin{tabular}{|l|c|c|}
+    \hline
+    Przedmiot & Waga [kg] & Wartość [zł] \\ \hline
+    Lampa stołowa & 2 & 40 \\ \hline
+    Laptop & 2 & 160 \\ \hline
+    Duży blender & 3 & 70 \\ \hline
+    Telewizor & 15 & 300 \\ \hline
+    Kilogram tytanu & 1 & 70 \\ \hline
+    Dziwna ozdoba & 4 & 25 \\ \hline
+    Szafka & 5 & 25 \\ \hline
+    Półzabytkowy odkurzacz & 6 & 180 \\ \hline
+  \end{tabular}
+\end{table}
+
+\zadanie{2}{}
+
+Zminimalizować funkcję celu:
+\[
+  z = 7x_1 + 8x_2 + 3x_3 + 4x_4 + x_5
+\]
+przy ograniczeniach:
+\[
+  \begin{aligned}
+    \text{[1]}\quad -4 + 6x_1 + 2x_2 + x_3 + 11x_4 + x_5 &\ge 0, \\
+    \text{[2]}\quad -3 + x_1 + 3x_2 - 4x_3 + x_4 + 2x_5 &\ge 0, \\
+    \text{[3]}\quad -2 + x_1 + x_2 + x_3 - x_4 + x_5 &\ge 0.
+  \end{aligned}
+\]
+Zmienne $x_1,\ldots,x_5$ przyjmują wartości ze zbioru $\{0,1\}$.
+
+\end{document}
